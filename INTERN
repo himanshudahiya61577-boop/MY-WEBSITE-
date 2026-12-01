@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Intern</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230a3fe0'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='white' font-family='sans-serif'%3Ei%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: blue header (name | search | menu), blue band with soft cream glow for filters, results OR company info below, blue footer. One committed look: the reference blue and cream, no white. */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --band: #eef3ff;
+  --fg: #0d1a4a;
+  --muted: #4d5a85;
+  --line: #d6def5;
+  --accent: #0b44ea;
+  --cream: #ffffff;
+  --blue: #0b44ea;
+  --blue-deep: #0a3fe0;
+  --head-bg: #0a3fe0;
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; margin: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--head-bg); z-index: 40; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: -0.01em; }
+h3 { font-size: 1.1rem; }
+p { margin: 0; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+header :focus-visible { outline-color: #ffffff; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+.bleed { margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.lead { color: var(--muted); font-size: 1.08rem; max-width: 62ch; }
+
+/* header */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--head-bg); color: var(--cream); }
+.bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "name search menu"; align-items: center; gap: 20px; padding-block: 12px; position: relative; }
+.brand { grid-area: name; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--cream); }
+.brand .mark { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #ffffff; color: var(--blue-deep); display: grid; place-items: center; font-family: var(--font-body); font-size: 1.75rem; font-weight: 500; line-height: 1; padding-bottom: 2px; box-shadow: 0 4px 14px rgba(0, 0, 60, 0.35); }
+.brand .word { display: grid; line-height: 1.05; }
+.brand .word b { font-family: var(--font-body); font-weight: 500; font-size: 1.55rem; letter-spacing: -0.01em; }
+.brand .word small { font-size: 0.68rem; font-weight: 400; opacity: 0.92; }
+.sbox { grid-area: search; position: relative; width: 100%; max-width: 560px; margin: 0 auto; }
+.sbox input { width: 100%; padding: 11px 16px 11px 44px; border-radius: 999px; border: 0; background: var(--cream); color: #0a1a5c; }
+.sbox input::placeholder { color: #55608f; }
+.sbox input:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+.sbox svg { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: #0a1a5c; fill: none; stroke-width: 2; stroke-linecap: round; }
+.burger { grid-area: menu; width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid rgba(255, 255, 255, 0.65); background: transparent; cursor: pointer; display: grid; place-content: center; gap: 5px; }
+.burger i { display: block; width: 20px; height: 2px; background: var(--cream); border-radius: 2px; }
+.menu { position: absolute; right: 0; top: calc(100% + 4px); min-width: 230px; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 8px; box-shadow: 0 16px 40px rgba(0, 30, 120, 0.2); display: grid; }
+.menu a { padding: 10px 12px; border-radius: 8px; text-decoration: none; font-weight: 500; }
+.menu a:hover { background: var(--band); }
+@media (max-width: 640px) {
+  .bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name menu" "search search"; gap: 10px 12px; }
+  .sbox { max-width: none; }
+}
+
+/* filter band */
+.finder { background: radial-gradient(ellipse 48% 60% at 50% 34%, rgba(214, 226, 252, 0.95) 0%, rgba(214, 226, 252, 0) 72%), linear-gradient(to bottom, #a9c2fb 0%, #3f86ff 52%, #1f6cff 60%, #0a4df0 100%); padding-block: 0; }
+.finder-top, .finder-bot { position: relative; isolation: isolate; }
+.finder-top { padding-block: 44px 34px; }
+.finder-bot { padding-block: 34px 56px; }
+.finder-top::before, .finder-bot::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: min(58%, 680px); transform: translateX(-50%); -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%); }
+.finder-top::before { background: linear-gradient(#fffdf4, #fffdf4) bottom / 100% 2px no-repeat, linear-gradient(to bottom, rgba(214, 226, 252, 0) 0%, #d3e0fb 45%, #fff0d6 100%); }
+.finder-bot::before { background: linear-gradient(to bottom, #0022dc 0%, #0a46ee 100%); }
+.finder h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); text-align: center; color: #0a1a5c; letter-spacing: -0.01em; }
+.filters { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 14px; align-items: end; box-shadow: 0 14px 40px rgba(0, 20, 110, 0.28); max-width: 900px; margin: 0 auto; }
+.filters label { display: grid; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--muted); letter-spacing: 0.03em; }
+.filters input, .filters select { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--band); color: var(--fg); }
+.filters input::placeholder { color: #8a96bf; }
+select option { background: #ffffff; color: #0d1a4a; }
+.btn { background: var(--blue); color: #ffffff; border: 0; border-radius: 8px; padding: 12px 26px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+@media (max-width: 760px) { .filters { grid-template-columns: 1fr; } }
+
+/* results */
+#results { padding-block: 40px 64px; }
+.res-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.res-head h2 { font-size: 1.5rem; }
+.list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 760px) { .list { grid-template-columns: 1fr; } }
+.job { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.job .top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.company { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #e6edff; color: var(--blue-deep); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { font-size: 0.82rem; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; }
+.job .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.pay { font-weight: 600; font-variant-numeric: tabular-nums; }
+.job .btn { padding: 9px 18px; font-size: 0.92rem; }
+.note { font-size: 0.82rem; color: var(--accent); }
+.empty { text-align: center; padding: 48px 16px; background: var(--surface); border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); display: grid; gap: 8px; }
+.fine { margin-top: 16px; font-size: 0.82rem; color: var(--muted); }
+
+/* company info */
+section.info { padding-block: 64px; }
+.alt { background: var(--band); }
+.head { display: grid; gap: 12px; margin-bottom: 32px; }
+.grid { display: grid; gap: 18px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .g2, .g3 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 6px; align-content: start; }
+.card p, .card li { color: var(--muted); font-size: 0.96rem; }
+.card ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.tag { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; gap: 6px; align-content: start; padding-top: 14px; border-top: 3px solid var(--cream); }
+.steps li::before { content: "Step " counter(s); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.steps p { color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+.road { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+.road > * { min-width: 0; }
+.rings { position: relative; width: min(100%, 320px); aspect-ratio: 1; margin: 0 auto; }
+.ring { position: absolute; border-radius: 50%; display: grid; justify-items: center; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: var(--cream); }
+.r3 { inset: 0; background: rgba(246, 242, 211, 0.1); align-content: start; padding-top: 14px; }
+.r2 { inset: 17%; background: rgba(246, 242, 211, 0.22); align-content: start; padding-top: 14px; }
+.r1 { inset: 34%; background: var(--cream); color: var(--blue-deep); align-content: center; text-align: center; line-height: 1.2; }
+.phases { display: grid; gap: 20px; list-style: none; margin: 0; padding: 0; }
+.phases p { color: var(--muted); font-size: 0.96rem; }
+@media (max-width: 860px) { .road { grid-template-columns: 1fr; } }
+.targets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.target { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 2px; }
+.target b { font-family: var(--font-display); font-size: 1.8rem; font-variant-numeric: tabular-nums; }
+.target span { color: var(--muted); font-size: 0.88rem; }
+@media (max-width: 560px) { .targets { grid-template-columns: 1fr; } }
+
+footer { background: var(--head-bg); color: var(--cream); padding-block: 28px; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.92rem; }
+footer b { font-family: var(--font-display); font-size: 1.1rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* auth + profile */
+.actions { grid-area: menu; display: flex; align-items: center; gap: 10px; }
+.authbtn { background: #ffffff; color: var(--blue-deep); border: 0; border-radius: 999px; padding: 9px 16px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.authbtn .long { display: none; }
+@media (min-width: 640px) { .authbtn .long { display: inline; } .authbtn .short { display: none; } }
+.avatarbtn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #ffffff; background: #ffffff; color: var(--blue-deep); font-weight: 600; cursor: pointer; padding: 0; overflow: hidden; display: grid; place-items: center; font-size: 0.9rem; }
+.avatarbtn img, .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.menu button { text-align: left; padding: 10px 12px; border-radius: 8px; border: 0; background: transparent; color: inherit; font-weight: 500; cursor: pointer; }
+.menu button:hover { background: var(--band); }
+.overlay { position: fixed; inset: 0; z-index: 100; background: rgba(5, 15, 70, 0.55); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
+.dialog { position: relative; width: 100%; max-width: 420px; background: var(--surface); color: var(--fg); border-radius: 16px; padding: 28px 24px 24px; box-shadow: 0 24px 60px rgba(0, 20, 110, 0.35); display: grid; gap: 16px; }
+.dialog h2 { font-size: 1.4rem; padding-right: 32px; }
+.x { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--band); color: var(--fg); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--band); border-radius: 10px; padding: 4px; gap: 4px; }
+.tabs button { border: 0; background: transparent; padding: 9px; border-radius: 8px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--blue-deep); box-shadow: 0 1px 4px rgba(0, 30, 120, 0.15); }
+.f-stack { display: grid; gap: 14px; }
+.f { display: grid; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--muted); letter-spacing: 0.03em; }
+.f input, .f select { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--band); color: var(--fg); }
+.f input::placeholder { color: #8a96bf; }
+.err { color: #b42318; font-size: 0.88rem; min-height: 1.3em; }
+.ok { color: var(--blue-deep); font-size: 0.9rem; min-height: 1.3em; font-weight: 500; }
+.linkbtn { background: none; border: 0; color: var(--blue); font-weight: 600; cursor: pointer; padding: 4px; text-decoration: underline; }
+#profile { padding-block: 40px 64px; }
+.pgrid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
+.pcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 10px; justify-items: center; text-align: center; min-width: 0; }
+.pcard h3 { overflow-wrap: anywhere; }
+.pcard .sub { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.avatar { width: 120px; height: 120px; border-radius: 50%; background: var(--band); color: var(--blue-deep); display: grid; place-items: center; font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; overflow: hidden; border: 3px solid var(--line); }
+.pform { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pform .full { grid-column: 1 / -1; }
+.cvrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 8px; background: var(--band); font-weight: 400; color: var(--fg); font-size: 0.92rem; letter-spacing: 0; }
+.cvrow span { flex: 1 1 140px; min-width: 0; overflow-wrap: anywhere; }
+.cvrow .btn { padding: 7px 14px; font-size: 0.88rem; }
+.save-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+@media (max-width: 760px) { .pgrid { grid-template-columns: 1fr; } .pform { grid-template-columns: 1fr; } }
+.pw { position: relative; }
+.pw input { padding-right: 68px; }
+.pwtoggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--blue); font-weight: 600; font-size: 0.82rem; cursor: pointer; padding: 6px 8px; }
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 0.84rem; color: var(--muted); }
+.rules li::before { content: "\25CB"; display: inline-block; width: 1.4em; }
+.rules li.met { color: #0d7a3d; }
+.rules li.met::before { content: "\2713"; }
+
+/* post an internship */
+.postbtn { display: inline-block; background: transparent; color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.7); border-radius: 999px; padding: 8px 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.postbtn .long { display: none; }
+@media (min-width: 640px) { .postbtn .long { display: inline; } .postbtn .short { display: none; } }
+@media (max-width: 420px) { .actions { gap: 6px; } .brand .word small { display: none; } .postbtn, .authbtn { padding: 8px 12px; font-size: 0.9rem; } }
+.hirebox { background: linear-gradient(135deg, #0a46ee, #0022dc); color: #ffffff; border-radius: 16px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+.hirebox p { color: rgba(255, 255, 255, 0.9); margin-top: 6px; max-width: 52ch; }
+.hirebox .btn { background: #ffffff; color: var(--blue-deep); }
+.stepper { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 24px; }
+.stepper li { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+.stepper li.on { background: var(--blue); color: #ffffff; border-color: var(--blue); }
+.stepper li.past { color: var(--blue-deep); border-color: var(--blue); }
+.paybox { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 28px; align-items: center; }
+.paybox ul { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--muted); }
+.payside { display: grid; gap: 10px; justify-items: start; background: var(--band); border-radius: 12px; padding: 20px; min-width: 0; }
+.price { font-family: var(--font-display); font-size: 3rem; font-weight: 700; color: var(--blue-deep); line-height: 1; }
+.payside .sub { color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 760px) { .paybox { grid-template-columns: 1fr; padding: 20px; } }
+.f textarea { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--band); color: var(--fg); resize: vertical; min-height: 120px; }
+.f textarea::placeholder { color: #8a96bf; }
+.vnote { color: var(--muted); font-size: 0.92rem; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; color: var(--fg); }
+.check input { width: auto; margin-top: 4px; }
+.badge.pending { background: #fff3d6; color: #7a4b00; }
+.job .more summary { cursor: pointer; color: var(--blue); font-weight: 600; font-size: 0.9rem; }
+.job .desc { white-space: pre-line; color: var(--muted); font-size: 0.94rem; margin-top: 6px; overflow-wrap: anywhere; }
+.summary { display: grid; gap: 8px; margin: 6px 0; }
+.kv { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; font-size: 0.94rem; }
+.kv span { color: var(--muted); }
+.kv b { font-weight: 600; overflow-wrap: anywhere; white-space: pre-line; }
+@media (max-width: 480px) { .kv { grid-template-columns: 1fr; gap: 0; } }
+/* separate post page: no search bar, no filters */
+body.postmode .sbox, body.postmode .finder { display: none; }
+body.postmode #post { padding-block: 32px 64px; }
+</style>
+</head>
+<body>
+
+<header class="bleed">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Intern, First Work Experience"><span class="mark" aria-hidden="true">i</span><span class="word"><b>Intern</b><small>First Work Experience.</small></span></a>
+    <div class="sbox">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <input id="q" type="search" placeholder="Search internships, skills or companies" aria-label="Search internships, skills or companies" autocomplete="off">
+    </div>
+    <div class="actions">
+      <button class="postbtn" id="post-open" type="button"><span class="short">Post</span><span class="long">Post internship</span></button>
+      <button class="authbtn" id="auth-open" type="button"><span class="short">Log in</span><span class="long">Log in / Sign up</span></button>
+      <button class="avatarbtn" id="avatar-btn" type="button" aria-label="My profile" hidden></button>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    </div>
+    <nav class="menu" id="menu" hidden aria-label="Main menu">
+      <a href="#provide">What we provide</a>
+      <a href="#why">Why choose us</a>
+      <a href="#post">Post an internship</a>
+      <a href="#profile" id="m-profile" hidden>My profile</a>
+      <button type="button" id="m-logout" hidden>Log out</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="finder bleed" aria-label="Find an internship">
+    <div class="finder-top"><div class="wrap">
+      <h1>Find your first internship</h1>
+    </div></div>
+    <div class="finder-bot"><div class="wrap">
+      <form class="filters" id="filters" novalidate>
+        <label for="loc">Location
+          <input id="loc" type="text" list="locs" placeholder="City or Remote" autocomplete="off">
+          <datalist id="locs"><option value="Meerut"><option value="Delhi NCR"><option value="Noida"><option value="Gurugram"><option value="Lucknow"><option value="Remote"></datalist>
+        </label>
+        <label for="type">Contract type
+          <select id="type">
+            <option value="">Any type</option>
+            <option>Full-time</option>
+            <option>Part-time</option>
+            <option>Project-based</option>
+          </select>
+        </label>
+        <label for="dur">Time (duration)
+          <select id="dur">
+            <option value="">Any duration</option>
+            <option value="3">3 months</option>
+            <option value="6">6 months</option>
+            <option value="12">12 months</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Search</button>
+      </form>
+    </div></div>
+  </section>
+
+  <section id="results" class="bleed" hidden aria-live="polite">
+    <div class="wrap">
+      <div class="res-head">
+        <h2 id="count"></h2>
+        <button class="btn ghost" id="clear" type="button">Clear search</button>
+      </div>
+      <div class="list" id="list"></div>
+      <p class="fine">These are sample listings for illustration. Real verified internships appear once Intern launches.</p>
+    </div>
+  </section>
+
+  <section id="profile" class="bleed" hidden>
+    <div class="wrap">
+      <div class="res-head">
+        <h2>My profile</h2>
+        <button class="btn ghost" id="p-close" type="button">Back to search</button>
+      </div>
+      <div class="pgrid">
+        <aside class="pcard">
+          <div class="avatar" id="p-avatar" aria-hidden="true"></div>
+          <h3 id="p-title"></h3>
+          <p class="sub" id="p-contact"></p>
+          <input type="file" id="photo" accept="image/*" hidden>
+          <button type="button" class="btn ghost" id="photo-btn">Upload photo</button>
+          <button type="button" class="linkbtn" id="photo-remove" hidden>Remove photo</button>
+          <button type="button" class="linkbtn" id="p-logout">Log out</button>
+        </aside>
+        <form class="pform" id="p-form" novalidate>
+          <label class="f full" for="p-name">Full name<input id="p-name" type="text" autocomplete="name"></label>
+          <label class="f" for="p-dob">Date of birth<input id="p-dob" type="date" autocomplete="bday"></label>
+          <label class="f" for="p-dur">Preferred duration
+            <select id="p-dur">
+              <option value="">Not set</option>
+              <option value="3">3 months</option>
+              <option value="6">6 months</option>
+              <option value="12">12 months</option>
+            </select>
+          </label>
+          <label class="f" for="p-uni">University name<input id="p-uni" type="text" autocomplete="organization"></label>
+          <label class="f" for="p-course">Course<input id="p-course" type="text" placeholder="For example, B.Tech Computer Science"></label>
+          <div class="f full">
+            <span id="cv-label">CV</span>
+            <div class="cvrow" role="group" aria-labelledby="cv-label">
+              <span id="cv-name">No CV uploaded (PDF or Word, up to 1 MB)</span>
+              <input type="file" id="cv" accept=".pdf,.doc,.docx" hidden>
+              <button type="button" class="btn ghost" id="cv-btn">Upload CV</button>
+              <button type="button" class="linkbtn" id="cv-remove" hidden>Remove</button>
+            </div>
+          </div>
+          <div class="full save-row">
+            <button class="btn" type="submit">Save profile</button>
+            <p class="ok" id="p-msg" role="status"></p>
+          </div>
+        </form>
+      </div>
+      <p class="fine">Your profile is saved on this device only for now.</p>
+    </div>
+  </section>
+
+  <section id="post" class="bleed" hidden>
+    <div class="wrap">
+      <div class="res-head">
+        <h2>Post an internship</h2>
+        <button class="btn ghost" id="post-close" type="button">Back to search</button>
+      </div>
+      <ol class="stepper" aria-label="Progress">
+        <li id="st1">1. Payment</li>
+        <li id="st2">2. Details and verification</li>
+        <li id="st3">3. Posted</li>
+      </ol>
+
+      <div class="paybox" id="post-pay">
+        <div>
+          <h3>One internship listing</h3>
+          <ul>
+            <li>Your internship appears in search results for students</li>
+            <li>Students apply through the link you give</li>
+            <li>A Verified employer badge once we check your company</li>
+          </ul>
+        </div>
+        <div class="payside">
+          <div><span class="price">&#8377;1,000</span></div>
+          <p class="sub">One-time fee per internship</p>
+          <button class="btn" id="pay-btn" type="button">Pay &#8377;1,000</button>
+          <p class="err" id="pay-err" role="alert"></p>
+          <p class="fine" id="pay-note">Test mode: no money is charged and no payment is made.</p>
+        </div>
+      </div>
+
+      <form class="pform" id="post-form" novalidate hidden>
+        <h3 class="full">Internship details</h3>
+        <label class="f full" for="pj-title">Job title<input id="pj-title" type="text" maxlength="80" placeholder="For example, Social Media Content Intern"></label>
+        <label class="f full" for="pj-company">Company name<input id="pj-company" type="text" maxlength="80" autocomplete="organization"></label>
+        <label class="f full" for="pj-desc">Description<textarea id="pj-desc" rows="6" maxlength="1500" placeholder="What will the intern do? Which skills help? Who will guide them?"></textarea></label>
+        <label class="f full" for="pj-link">Link to apply<input id="pj-link" type="url" placeholder="https://yourcompany.com/careers/intern"></label>
+        <label class="f" for="pj-loc">Location<input id="pj-loc" type="text" list="locs" placeholder="City or Remote" autocomplete="off"></label>
+        <label class="f" for="pj-type">Contract type
+          <select id="pj-type">
+            <option value="">Choose</option>
+            <option>Full-time</option>
+            <option>Part-time</option>
+            <option>Project-based</option>
+          </select>
+        </label>
+        <label class="f" for="pj-dur">Duration
+          <select id="pj-dur">
+            <option value="">Choose</option>
+            <option value="3">3 months</option>
+            <option value="6">6 months</option>
+            <option value="12">12 months</option>
+          </select>
+        </label>
+        <label class="f" for="pj-pay">Stipend (optional)<input id="pj-pay" type="text" maxlength="40" placeholder="For example, &#8377;5,000 / month"></label>
+
+        <h3 class="full">Company verification</h3>
+        <p class="vnote full">We check your registration number, confirm that your email matches your website, and may call the contact number. Your listing shows "Verification pending" until the check is complete, then "Verified employer".</p>
+        <label class="f" for="v-contact">Contact person<input id="v-contact" type="text" autocomplete="name"></label>
+        <label class="f" for="v-phone">Contact mobile number<input id="v-phone" type="tel" autocomplete="tel" placeholder="9876543210"></label>
+        <label class="f" for="v-site">Company website<input id="v-site" type="url" placeholder="https://yourcompany.com"></label>
+        <label class="f" for="v-email">Official work email<input id="v-email" type="email" autocomplete="email" placeholder="hr@yourcompany.com"></label>
+        <label class="f" for="v-regtype">Registration type
+          <select id="v-regtype">
+            <option value="GSTIN">GSTIN (15 characters)</option>
+            <option value="CIN">CIN (21 characters)</option>
+            <option value="UDYAM">Udyam registration</option>
+          </select>
+        </label>
+        <label class="f" for="v-reg">Registration number<input id="v-reg" type="text" autocomplete="off" placeholder="22AAAAA0000A1Z5"></label>
+        <label class="f full" for="v-linkedin">Company page, such as LinkedIn (optional)<input id="v-linkedin" type="url" placeholder="https://www.linkedin.com/company/yourcompany"></label>
+        <label class="check full" for="pj-ok"><input id="pj-ok" type="checkbox"> I confirm these details are correct and I am allowed to post for this company.</label>
+        <div class="full save-row">
+          <button class="btn" type="submit">Post internship</button>
+          <p class="err" id="post-err" role="alert"></p>
+        </div>
+      </form>
+
+      <div class="card" id="post-done" hidden>
+        <h3>Your internship is posted</h3>
+        <p><span class="badge pending">Verification pending</span></p>
+        <p>We will check your company details. Once the check is complete, your listing shows the Verified employer badge.</p>
+        <div id="done-summary" class="summary"></div>
+        <div class="save-row">
+          <button class="btn" id="done-view" type="button">View in search</button>
+          <button class="btn ghost" id="done-again" type="button">Post another internship</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="info">
+    <section id="provide" class="info bleed">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">What we provide</p>
+          <h2>Everything for a first internship, in one place.</h2>
+          <p class="lead">Intern does one thing: it connects students with real, verified internships and helps businesses find capable interns.</p>
+        </div>
+        <div class="grid g2">
+          <div class="card">
+            <span class="tag">For students</span>
+            <h3>Find, apply and build proof</h3>
+            <ul>
+              <li>Verified internships from checked employers</li>
+              <li>One-click applications with a saved profile</li>
+              <li>Micro-internships: short, project-based tasks</li>
+              <li>A digital portfolio that grows with every internship</li>
+              <li>Performance scores that make good work visible</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag">For employers</span>
+            <h3>Discover motivated future talent</h3>
+            <ul>
+              <li>Verified listings that students can trust</li>
+              <li>Direct connection with students, no middle layers</li>
+              <li>Premium and featured listings for more visibility</li>
+              <li>Subscription plans for companies that hire often</li>
+              <li>A pipeline of interns who can become full-time hires</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="info alt bleed">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Why choose us</p>
+          <h2>Why Intern?</h2>
+        </div>
+        <div class="grid g3">
+          <div class="card"><h3>Only internships</h3><p>No jobs, courses or social feeds. Every part of the platform is built for a first work experience.</p></div>
+          <div class="card"><h3>Verified employers</h3><p>Every company is checked before it can list, so you avoid fake or misleading offers.</p></div>
+          <div class="card"><h3>Simple applications</h3><p>Build your profile once and apply in one click. No long forms or scattered portals.</p></div>
+          <div class="card"><h3>Easy to start</h3><p>Micro-internships let you begin with a short project when your time is limited.</p></div>
+          <div class="card"><h3>Proof of real work</h3><p>Portfolios and performance scores show what a student has actually done.</p></div>
+          <div class="card"><h3>Simple for students</h3><p>Basic access stays simple, with optional extras for students who want more support.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="hire" class="info bleed">
+      <div class="wrap">
+        <div class="hirebox">
+          <div>
+            <h2>Hiring interns?</h2>
+            <p>Post your internship for &#8377;1,000 and reach students looking for their first work experience.</p>
+          </div>
+          <button class="btn" id="hire-btn" type="button">Post an internship</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="overlay" id="auth" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <button class="x" id="auth-close" type="button" aria-label="Close">&times;</button>
+    <h2 id="auth-title">Welcome to Intern</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">Log in</button>
+      <button type="button" role="tab" id="tab-signup" aria-selected="false" aria-controls="form-signup">Sign up</button>
+    </div>
+    <form id="form-login" class="f-stack" novalidate>
+      <label class="f" for="li-contact">Email or phone number
+        <input id="li-contact" type="text" autocomplete="username" placeholder="name@email.com or 9876543210">
+      </label>
+      <div class="f">
+        <label for="li-pass">Password</label>
+        <div class="pw"><input id="li-pass" type="password" autocomplete="current-password"><button type="button" class="pwtoggle" data-for="li-pass" aria-pressed="false">Show</button></div>
+      </div>
+      <button class="btn" type="submit">Log in</button>
+      <p class="err" id="li-err" role="alert"></p>
+    </form>
+    <form id="form-signup" class="f-stack" novalidate hidden>
+      <label class="f" for="su-name">Full name
+        <input id="su-name" type="text" autocomplete="name">
+      </label>
+      <label class="f" for="su-contact">Email or phone number
+        <input id="su-contact" type="text" autocomplete="username" placeholder="name@email.com or 9876543210">
+      </label>
+      <div class="f">
+        <label for="su-pass">Password</label>
+        <div class="pw"><input id="su-pass" type="password" autocomplete="new-password"><button type="button" class="pwtoggle" data-for="su-pass" aria-pressed="false">Show</button></div>
+      </div>
+      <ul class="rules" id="pw-rules" aria-label="Password requirements">
+        <li data-r="len">At least 8 characters</li>
+        <li data-r="upper">One capital letter (A to Z)</li>
+        <li data-r="lower">One small letter (a to z)</li>
+        <li data-r="num">One number (0 to 9)</li>
+        <li data-r="special">One special character, like @ # $ %</li>
+      </ul>
+      <div class="f">
+        <label for="su-pass2">Confirm password</label>
+        <div class="pw"><input id="su-pass2" type="password" autocomplete="new-password"><button type="button" class="pwtoggle" data-for="su-pass2" aria-pressed="false">Show</button></div>
+      </div>
+      <button class="btn" type="submit">Create account</button>
+      <p class="err" id="su-err" role="alert"></p>
+    </form>
+  </div>
+</div>
+
+<footer class="bleed">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Intern, First Work Experience"><span class="mark" aria-hidden="true">i</span><span class="word"><b>Intern</b><small>First Work Experience.</small></span></a>
+    <span>Verified &middot; Simple &middot; Transparent</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var JOBS = [
+    { t: "Social Media Content Intern", c: "Brightleaf Foods", l: "Meerut", k: "Part-time", m: 3, p: "₹5,000 / month", d: "Plan and create short posts for the brand's Instagram and WhatsApp channels, with weekly feedback from the marketing lead." },
+    { t: "Web Development Intern", c: "Nimbus Labs", l: "Noida, Delhi NCR", k: "Full-time", m: 3, p: "₹12,000 / month", d: "Build and fix pages for a small product team using HTML, CSS and JavaScript." },
+    { t: "Graphic Design Intern", c: "Pixelwell Studio", l: "Delhi, Delhi NCR", k: "Part-time", m: 3, p: "₹4,000 / month", d: "Design social posts, banners and simple brand material for local clients." },
+    { t: "Market Research Project", c: "Kisan Connect", l: "Meerut", k: "Project-based", m: 3, p: "₹6,000 / project", d: "Survey local farmers and shops, then summarise the findings in a short report." },
+    { t: "Operations Intern", c: "Ganga Logistics", l: "Meerut", k: "Full-time", m: 6, p: "₹6,000 / month", d: "Help track deliveries and update the daily dispatch sheets." },
+    { t: "Content Writing Intern", c: "Lekhak Media", l: "Remote", k: "Part-time", m: 6, p: "₹3,500 / month", d: "Write blog posts and product descriptions, with editor feedback on every piece." },
+    { t: "Business Development Intern", c: "Orbit Retail", l: "Gurugram, Delhi NCR", k: "Full-time", m: 12, p: "₹15,000 / month", d: "Support the sales team with lead research and client follow-ups." },
+    { t: "App UI Design Project", c: "Tarang Apps", l: "Lucknow", k: "Project-based", m: 3, p: "₹8,000 / project", d: "Design mobile app screens in Figma for a small team's new app." },
+    { t: "HR and Recruitment Intern", c: "PeopleFirst Staffing", l: "Delhi, Delhi NCR", k: "Full-time", m: 6, p: "₹8,000 / month", d: "Help screen CVs and schedule interviews for client hiring drives." },
+    { t: "Video Editing Intern", c: "Reelhouse", l: "Noida, Delhi NCR", k: "Part-time", m: 3, p: "₹5,000 / month", d: "Edit short reels and product videos for social channels." },
+    { t: "Accounts Assistant Intern", c: "Sharma and Co.", l: "Meerut", k: "Part-time", m: 12, p: "₹4,500 / month", d: "Help with bookkeeping, invoices and GST filing basics." },
+    { t: "Python Automation Project", c: "Datawise", l: "Remote", k: "Project-based", m: 6, p: "₹10,000 / project", d: "Write Python scripts that automate recurring reports." }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); }
+
+  /* ---------- storage (this browser only) ---------- */
+  var STORE = "intern_accounts", SESSION = "intern_session", mem = {};
+  function load(k) { if (mem[k] !== undefined) return mem[k]; try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); delete mem[k]; return true; } catch (e) { mem[k] = v; return false; } }
+  function accounts() { return load(STORE) || {}; }
+  function current() { var id = load(SESSION), a = accounts(); return id && a[id] ? { id: id, acc: a[id] } : null; }
+
+  /* ---------- views ---------- */
+  var results = $("results"), info = $("info"), profile = $("profile"), post = $("post");
+  function showView(v) { results.hidden = v !== "results"; info.hidden = v !== "info"; profile.hidden = v !== "profile"; post.hidden = v !== "post"; document.body.classList.toggle("postmode", v === "post"); }
+
+  /* ---------- search ---------- */
+  var q = $("q"), loc = $("loc"), type = $("type"), dur = $("dur"), list = $("list"), count = $("count");
+  function allJobs() {
+    return posts().map(function (p) {
+      return { t: p.title, c: p.company, l: p.loc, k: p.type, m: p.months, p: p.pay || "Stipend not stated", d: p.desc, u: p.link, v: "pending" };
+    }).concat(JOBS);
+  }
+  function search() {
+    var kw = q.value.trim().toLowerCase(), lc = loc.value.trim().toLowerCase();
+    var out = allJobs().filter(function (j) {
+      if (kw && (j.t + " " + j.c + " " + j.k + " " + (j.d || "")).toLowerCase().indexOf(kw) === -1) return false;
+      if (lc && j.l.toLowerCase().indexOf(lc) === -1) return false;
+      if (type.value && j.k !== type.value) return false;
+      if (dur.value && String(j.m) !== dur.value) return false;
+      return true;
+    });
+    count.textContent = out.length + (out.length === 1 ? " internship found" : " internships found");
+    list.innerHTML = "";
+    if (!out.length) {
+      list.style.display = "block";
+      list.innerHTML = '<div class="empty"><b>No internships match these filters.</b><span>Try a different location, contract type or duration.</span></div>';
+    } else {
+      list.style.display = "";
+      out.forEach(function (j) {
+        var el = document.createElement("article");
+        el.className = "job";
+        el.innerHTML =
+          '<div class="top">' + (j.v === "pending" ? '<span class="badge pending">Verification pending</span>' : '<span class="badge">&#10003; Verified employer</span>') + '<span class="company">' + esc(j.c) + '</span></div>' +
+          '<h3>' + esc(j.t) + '</h3>' +
+          '<div class="chips"><span>' + esc(j.l) + '</span><span>' + esc(j.k) + '</span><span>' + j.m + ' months</span></div>' +
+          (j.d ? '<details class="more"><summary>Details</summary><p class="desc">' + esc(j.d) + '</p></details>' : '') +
+          '<div class="foot"><span class="pay">' + esc(j.p) + '</span>' +
+          (j.u ? '<a class="btn" href="' + esc(j.u) + '" target="_blank" rel="noopener noreferrer nofollow">Apply</a>' : '<button class="btn" type="button">Apply</button>') + '</div>' +
+          '<p class="note" hidden>Sample listing. Applications open at launch.</p>';
+        var b = el.querySelector("button.btn");
+        if (b) b.addEventListener("click", function () { el.querySelector(".note").hidden = false; });
+        list.appendChild(el);
+      });
+    }
+    showView("results");
+    results.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("filters").addEventListener("submit", function (e) { e.preventDefault(); search(); });
+  q.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); search(); } });
+  $("clear").addEventListener("click", function () {
+    q.value = ""; loc.value = ""; type.value = ""; dur.value = "";
+    showView("info");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ---------- menu ---------- */
+  var burger = $("burger"), menu = $("menu");
+  function setMenu(open) { menu.hidden = !open; burger.setAttribute("aria-expanded", open ? "true" : "false"); }
+  burger.addEventListener("click", function (e) { e.stopPropagation(); setMenu(menu.hidden); });
+  menu.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a) return;
+    e.preventDefault();
+    setMenu(false);
+    var id = a.getAttribute("href").slice(1);
+    if (id === "profile") { openProfile(); return; }
+    if (id === "post") { openPost(); return; }
+    showView("info");
+    var t = $(id);
+    if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target)) setMenu(false); });
+
+  /* ---------- helpers ---------- */
+  function initials(n) { var p = String(n || "").trim().split(/\s+/).filter(Boolean); return ((p[0] || "?").charAt(0) + (p[1] ? p[1].charAt(0) : "")).toUpperCase(); }
+  function setAvatar(el, acc) {
+    el.textContent = "";
+    if (acc.photo && acc.photo.indexOf("data:image/") === 0) {
+      var im = new Image(); im.alt = ""; im.src = acc.photo; el.appendChild(im);
+    } else { el.textContent = initials(acc.name); }
+  }
+  function parseContact(raw) {
+    var v = (raw || "").trim();
+    if (!v) return { error: "Enter your email or phone number." };
+    if (v.indexOf("@") !== -1) {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return { error: "Enter a valid email address." };
+      return { key: "e:" + v.toLowerCase(), type: "email", value: v.toLowerCase() };
+    }
+    var d = v.replace(/\D/g, "");
+    if (d.length === 12 && d.indexOf("91") === 0) d = d.slice(2);
+    if (d.length === 10 && /^[6-9]/.test(d)) return { key: "p:" + d, type: "phone", value: d };
+    return { error: "Enter a valid email or a 10-digit mobile number." };
+  }
+  function say(el, text, isErr) { el.textContent = text; el.className = isErr ? "err" : "ok"; }
+
+  /* ---------- auth header state ---------- */
+  var authOpenBtn = $("auth-open"), avatarBtn = $("avatar-btn"), mProfile = $("m-profile"), mLogout = $("m-logout");
+  function renderAuth() {
+    var cur = current();
+    authOpenBtn.hidden = !!cur; avatarBtn.hidden = !cur; mProfile.hidden = !cur; mLogout.hidden = !cur;
+    if (cur) { setAvatar(avatarBtn, cur.acc); avatarBtn.setAttribute("aria-label", "My profile, " + cur.acc.name); }
+  }
+  function logout() {
+    save(SESSION, null);
+    renderAuth();
+    showView("info");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  mLogout.addEventListener("click", function () { setMenu(false); logout(); });
+  $("p-logout").addEventListener("click", logout);
+  avatarBtn.addEventListener("click", function () { openProfile(); });
+
+  /* ---------- login / sign up dialog ---------- */
+  var auth = $("auth"), lastFocus = null;
+  function setTab(t) {
+    var login = t === "login";
+    $("tab-login").setAttribute("aria-selected", login ? "true" : "false");
+    $("tab-signup").setAttribute("aria-selected", login ? "false" : "true");
+    $("form-login").hidden = !login; $("form-signup").hidden = login;
+    $("li-err").textContent = ""; $("su-err").textContent = "";
+    $(login ? "li-contact" : "su-name").focus();
+  }
+  function openAuth(t) {
+    lastFocus = document.activeElement;
+    auth.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    setTab(t || "login");
+  }
+  function closeAuth() {
+    if (auth.hidden) return;
+    auth.hidden = true;
+    document.documentElement.style.overflow = "";
+    ["li-pass", "su-pass", "su-pass2"].forEach(function (id) { $(id).value = ""; });
+    paintRules();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  authOpenBtn.addEventListener("click", function () { openAuth("login"); });
+  $("auth-close").addEventListener("click", closeAuth);
+  auth.addEventListener("click", function (e) { if (e.target === auth) closeAuth(); });
+  $("tab-login").addEventListener("click", function () { setTab("login"); });
+  $("tab-signup").addEventListener("click", function () { setTab("signup"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { setMenu(false); closeAuth(); } });
+
+  /* ---------- password ---------- */
+  function pwRules(p) { return { len: p.length >= 8, upper: /[A-Z]/.test(p), lower: /[a-z]/.test(p), num: /[0-9]/.test(p), special: /[^A-Za-z0-9\s]/.test(p) }; }
+  function pwOk(p) { var r = pwRules(p); return r.len && r.upper && r.lower && r.num && r.special; }
+  function paintRules() {
+    var r = pwRules($("su-pass").value);
+    Array.prototype.forEach.call($("pw-rules").children, function (li) { li.className = r[li.getAttribute("data-r")] ? "met" : ""; });
+  }
+  $("su-pass").addEventListener("input", paintRules);
+  Array.prototype.forEach.call(document.querySelectorAll(".pwtoggle"), function (b) {
+    b.addEventListener("click", function () {
+      var inp = $(b.getAttribute("data-for")), show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      b.textContent = show ? "Hide" : "Show";
+      b.setAttribute("aria-pressed", show ? "true" : "false");
+    });
+  });
+  function b64(buf) { var s = ""; new Uint8Array(buf).forEach(function (x) { s += String.fromCharCode(x); }); return btoa(s); }
+  function hashPw(pw, saltB64) {
+    if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error("nocrypto"));
+    var salt = saltB64 ? Uint8Array.from(atob(saltB64), function (ch) { return ch.charCodeAt(0); }) : crypto.getRandomValues(new Uint8Array(16));
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]).then(function (k) {
+      return crypto.subtle.deriveBits({ name: "PBKDF2", salt: salt, iterations: 100000, hash: "SHA-256" }, k, 256);
+    }).then(function (bits) { return { salt: b64(salt), hash: b64(bits) }; });
+  }
+  var CRYPTO_MSG = "Passwords need a secure page. Please open the site over https.";
+
+  $("form-login").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("li-err"), c = parseContact($("li-contact").value), pw = $("li-pass").value;
+    if (c.error) { err.textContent = c.error; return; }
+    if (!pw) { err.textContent = "Enter your password."; return; }
+    var a = accounts()[c.key], bad = "Incorrect email, phone number or password.";
+    if (!a) { err.textContent = bad; return; }
+    if (!a.pwd) { err.textContent = "This account has no password yet. Sign up again with the same email or phone number to set one."; return; }
+    hashPw(pw, a.pwd.salt).then(function (h) {
+      if (h.hash !== a.pwd.hash) { err.textContent = bad; return; }
+      save(SESSION, c.key);
+      $("li-contact").value = "";
+      closeAuth(); renderAuth(); openProfile();
+    }, function () { err.textContent = CRYPTO_MSG; });
+  });
+  $("form-signup").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("su-err"), name = $("su-name").value.trim(), c = parseContact($("su-contact").value), pw = $("su-pass").value;
+    if (name.length < 2) { err.textContent = "Enter your full name."; return; }
+    if (c.error) { err.textContent = c.error; return; }
+    if (!pwOk(pw)) { err.textContent = "Your password does not meet all the requirements below."; return; }
+    if (pw !== $("su-pass2").value) { err.textContent = "The two passwords do not match."; return; }
+    var existing = accounts()[c.key];
+    if (existing && existing.pwd) { err.textContent = "An account with this email or phone number already exists. Please log in."; return; }
+    hashPw(pw).then(function (h) {
+      var accs = accounts();
+      var acc = accs[c.key] || { name: name, type: c.type, contact: c.value, dob: "", university: "", course: "", duration: "", photo: "", cv: null };
+      acc.pwd = h;
+      accs[c.key] = acc;
+      if (!save(STORE, accs)) { err.textContent = "Could not save the account in this browser. Storage may be blocked."; return; }
+      save(SESSION, c.key);
+      $("su-name").value = ""; $("su-contact").value = "";
+      closeAuth(); renderAuth(); openProfile();
+    }, function () { err.textContent = CRYPTO_MSG; });
+  });
+
+  /* ---------- profile ---------- */
+  var draft = { photo: "", cv: null };
+  var pName = $("p-name"), pDob = $("p-dob"), pUni = $("p-uni"), pCourse = $("p-course"), pDur = $("p-dur"), pMsg = $("p-msg");
+  function paintAvatar() {
+    var cur = current();
+    setAvatar($("p-avatar"), { photo: draft.photo, name: pName.value || (cur ? cur.acc.name : "") });
+    $("photo-remove").hidden = !draft.photo;
+  }
+  function paintCv() {
+    $("cv-name").textContent = draft.cv ? draft.cv.name : "No CV uploaded (PDF or Word, up to 1 MB)";
+    $("cv-remove").hidden = !draft.cv;
+    $("cv-btn").textContent = draft.cv ? "Replace CV" : "Upload CV";
+  }
+  function fillProfile() {
+    var cur = current(); if (!cur) return;
+    var a = cur.acc;
+    draft = { photo: a.photo || "", cv: a.cv || null };
+    pName.value = a.name || ""; pDob.value = a.dob || ""; pUni.value = a.university || "";
+    pCourse.value = a.course || ""; pDur.value = a.duration || "";
+    pDob.max = new Date().toISOString().slice(0, 10);
+    $("p-title").textContent = a.name;
+    $("p-contact").textContent = a.type === "phone" ? "+91 " + a.contact : a.contact;
+    pMsg.textContent = "";
+    paintAvatar(); paintCv();
+  }
+  function openProfile() {
+    if (!current()) { openAuth("login"); return; }
+    fillProfile();
+    showView("profile");
+    profile.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("p-close").addEventListener("click", function () { showView("info"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  pName.addEventListener("input", function () { if (!draft.photo) paintAvatar(); });
+
+  $("photo-btn").addEventListener("click", function () { $("photo").click(); });
+  $("photo-remove").addEventListener("click", function () { draft.photo = ""; paintAvatar(); });
+  $("photo").addEventListener("change", function () {
+    var f = this.files && this.files[0]; this.value = "";
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { say(pMsg, "Please choose an image file, such as JPG or PNG.", true); return; }
+    if (f.size > 8 * 1048576) { say(pMsg, "That image is too large. Choose one under 8 MB.", true); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var s = 256, c = document.createElement("canvas"); c.width = c.height = s;
+        var m = Math.min(img.width, img.height);
+        c.getContext("2d").drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, s, s);
+        draft.photo = c.toDataURL("image/jpeg", 0.85);
+        pMsg.textContent = ""; paintAvatar();
+      };
+      img.onerror = function () { say(pMsg, "That image could not be read.", true); };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  });
+
+  $("cv-btn").addEventListener("click", function () { $("cv").click(); });
+  $("cv-remove").addEventListener("click", function () { draft.cv = null; paintCv(); });
+  $("cv").addEventListener("change", function () {
+    var f = this.files && this.files[0]; this.value = "";
+    if (!f) return;
+    if (!/\.(pdf|docx?)$/i.test(f.name)) { say(pMsg, "CV must be a PDF or Word file.", true); return; }
+    if (f.size > 1048576) { say(pMsg, "CV must be under 1 MB.", true); return; }
+    var fr = new FileReader();
+    fr.onload = function () { draft.cv = { name: f.name, data: fr.result }; pMsg.textContent = ""; paintCv(); };
+    fr.readAsDataURL(f);
+  });
+
+  $("p-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var cur = current(); if (!cur) { openAuth("login"); return; }
+    var name = pName.value.trim();
+    if (name.length < 2) { say(pMsg, "Enter your full name.", true); return; }
+    if (pDob.value && pDob.value > new Date().toISOString().slice(0, 10)) { say(pMsg, "Date of birth cannot be in the future.", true); return; }
+    var accs = accounts(), a = accs[cur.id];
+    a.name = name; a.dob = pDob.value; a.university = pUni.value.trim(); a.course = pCourse.value.trim();
+    a.duration = pDur.value; a.photo = draft.photo; a.cv = draft.cv;
+    var ok = save(STORE, accs);
+    $("p-title").textContent = a.name;
+    renderAuth();
+    say(pMsg, ok ? "Profile saved." : "Could not save. Browser storage may be full or blocked. Try a smaller photo or CV.", !ok);
+  });
+
+  /* ---------- post an internship ---------- */
+  // Test mode. Set PAYMENT_LIVE to true only after a real payment gateway (for example Razorpay) is connected.
+  var PAYMENT_LIVE = false;
+  var POSTS = "intern_posts", PAID = "intern_paid", lastTitle = "";
+  var FREE_MAIL = ["gmail.com", "googlemail.com", "yahoo.com", "yahoo.in", "yahoo.co.in", "ymail.com", "outlook.com", "hotmail.com", "live.com", "msn.com", "rediffmail.com", "icloud.com", "me.com", "aol.com", "proton.me", "protonmail.com", "zoho.com"];
+  var REG = {
+    GSTIN: { re: /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/, name: "GSTIN (15 characters)", ph: "22AAAAA0000A1Z5" },
+    CIN: { re: /^[LU][0-9]{5}[A-Z]{2}[0-9]{4}[A-Z]{3}[0-9]{6}$/, name: "CIN (21 characters)", ph: "U12345MH2020PTC123456" },
+    UDYAM: { re: /^UDYAM-[A-Z]{2}-[0-9]{2}-[0-9]{7}$/, name: "Udyam registration number", ph: "UDYAM-UP-12-1234567" }
+  };
+  function posts() { return load(POSTS) || []; }
+  function isPaid() { return load(PAID) === true; }
+  function cleanUrl(v) {
+    v = (v || "").trim();
+    if (!v) return null;
+    if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+    try {
+      var u = new URL(v);
+      if ((u.protocol !== "http:" && u.protocol !== "https:") || u.hostname.indexOf(".") === -1) return null;
+      return u;
+    } catch (e) { return null; }
+  }
+  function matchesDomain(domain, host) {
+    host = host.replace(/^www\./, "").toLowerCase();
+    return domain === host || domain.slice(-(host.length + 1)) === "." + host;
+  }
+  function setStepper(n) {
+    ["st1", "st2", "st3"].forEach(function (id, i) {
+      var li = $(id);
+      li.className = i + 1 === n ? "on" : (i + 1 < n ? "past" : "");
+      if (i + 1 === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+    });
+  }
+  function renderPost() {
+    var paid = isPaid();
+    $("post-pay").hidden = paid; $("post-form").hidden = !paid; $("post-done").hidden = true;
+    $("pay-note").hidden = PAYMENT_LIVE;
+    $("pay-err").textContent = ""; $("post-err").textContent = "";
+    setStepper(paid ? 2 : 1);
+  }
+  function openPost() {
+    setMenu(false);
+    renderPost();
+    showView("post");
+    post.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("post-open").addEventListener("click", openPost);
+  $("hire-btn").addEventListener("click", openPost);
+  $("post-close").addEventListener("click", function () { showView("info"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  $("pay-btn").addEventListener("click", function () {
+    var btn = this, err = $("pay-err");
+    err.textContent = "";
+    // Real payments: open your gateway checkout here, then call save(PAID, true) only after your server confirms the payment.
+    if (PAYMENT_LIVE) { err.textContent = "Online payment is not connected yet."; return; }
+    btn.disabled = true; btn.textContent = "Processing...";
+    setTimeout(function () {
+      btn.disabled = false; btn.textContent = "Pay ₹1,000";
+      save(PAID, true);
+      renderPost();
+      post.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 900);
+  });
+
+  $("v-regtype").addEventListener("change", function () { $("v-reg").placeholder = REG[this.value].ph; });
+
+  function validatePost() {
+    var v = function (id) { return $(id).value.trim(); };
+    var site = cleanUrl(v("v-site")), link = cleanUrl(v("pj-link")), page = v("v-linkedin") ? cleanUrl(v("v-linkedin")) : null;
+    var email = v("v-email").toLowerCase(), domain = email.split("@")[1] || "";
+    var rt = $("v-regtype").value, reg = v("v-reg").toUpperCase().replace(/\s+/g, "");
+    var phone = parseContact(v("v-phone"));
+    var checks = [
+      [v("pj-title").length >= 3, "pj-title", "Enter a job title."],
+      [v("pj-company").length >= 2, "pj-company", "Enter your company name."],
+      [v("pj-desc").length >= 30, "pj-desc", "Write a description of at least 30 characters."],
+      [!!link, "pj-link", "Enter a valid link where students can apply, starting with https://"],
+      [v("pj-loc").length >= 2, "pj-loc", "Enter the internship location, or Remote."],
+      [!!$("pj-type").value, "pj-type", "Choose a contract type."],
+      [!!$("pj-dur").value, "pj-dur", "Choose a duration."],
+      [v("v-contact").length >= 2, "v-contact", "Enter the name of the contact person."],
+      [!phone.error && phone.type === "phone", "v-phone", "Enter a valid 10-digit mobile number."],
+      [!!site, "v-site", "Enter your company website, for example https://yourcompany.com"],
+      [/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email), "v-email", "Enter your official work email."],
+      [FREE_MAIL.indexOf(domain) === -1, "v-email", "Use your company email, not a personal one like Gmail."],
+      [!site || matchesDomain(domain, site.hostname), "v-email", "Your email must be on your company website's domain, for example hr@yourcompany.com."],
+      [REG[rt].re.test(reg), "v-reg", "Enter a valid " + REG[rt].name + "."],
+      [!v("v-linkedin") || !!page, "v-linkedin", "Enter a valid company page link, or leave it empty."],
+      [$("pj-ok").checked, "pj-ok", "Please confirm that the details are correct."]
+    ];
+    for (var i = 0; i < checks.length; i++) if (!checks[i][0]) return { id: checks[i][1], msg: checks[i][2] };
+    return {
+      rec: {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        title: v("pj-title"), company: v("pj-company"), desc: v("pj-desc"), link: link.href,
+        loc: v("pj-loc"), type: $("pj-type").value, months: Number($("pj-dur").value), pay: v("pj-pay"),
+        status: "pending", created: new Date().toISOString(),
+        verification: { contact: v("v-contact"), phone: phone.value, site: site.href, email: email, regType: rt, reg: reg, page: page ? page.href : "" }
+      }
+    };
+  }
+  function showDone(rec) {
+    $("post-form").hidden = true; $("post-done").hidden = false; setStepper(3);
+    var box = $("done-summary"); box.textContent = "";
+    [["Job title", rec.title], ["Company", rec.company], ["Description", rec.desc], ["Location", rec.loc], ["Contract type", rec.type], ["Duration", rec.months + " months"], ["Stipend", rec.pay || "Not stated"], ["Apply link", rec.link]].forEach(function (r) {
+      var row = document.createElement("div"), k = document.createElement("span"), val = document.createElement("b");
+      row.className = "kv"; k.textContent = r[0]; val.textContent = r[1];
+      row.appendChild(k); row.appendChild(val); box.appendChild(row);
+    });
+    post.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("post-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("post-err");
+    if (!isPaid()) { renderPost(); return; }
+    var res = validatePost();
+    if (res.msg) {
+      err.textContent = res.msg;
+      var f = $(res.id); f.focus();
+      if (f.scrollIntoView) f.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    var arr = posts(); arr.unshift(res.rec);
+    if (!save(POSTS, arr)) { err.textContent = "Could not save the listing in this browser. Storage may be blocked or full."; return; }
+    save(PAID, false);
+    lastTitle = res.rec.title;
+    err.textContent = "";
+    showDone(res.rec);
+    this.reset();
+    $("v-reg").placeholder = REG.GSTIN.ph;
+  });
+  $("done-view").addEventListener("click", function () {
+    q.value = lastTitle; loc.value = ""; type.value = ""; dur.value = "";
+    search();
+  });
+  $("done-again").addEventListener("click", function () { renderPost(); });
+
+  /* ---------- logo goes home ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("a.brand"), function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      setMenu(false); closeAuth();
+      q.value = ""; loc.value = ""; type.value = ""; dur.value = "";
+      showView("info");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  renderAuth();
+})();
+</script>
+</body>
+</html>
